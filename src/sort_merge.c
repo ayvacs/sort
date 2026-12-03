@@ -1,7 +1,11 @@
 #include "sort.h"
 
 // copy data from the original arrays into the left and right temporary arrays
-static void copySubarrays(int arr[], int left, int mid, int len_left, int temp_left[], int len_right, int temp_right[]) {
+static void copySubarrays(int arr[],
+        int left, int mid,
+        int len_left, int temp_left[],
+        int len_right, int temp_right[])
+{
 	for (int i = 0; i < len_left; i++)
 		temp_left[i] = arr[left + i];
 	for (int j = 0; j < len_right; j++)
@@ -9,7 +13,9 @@ static void copySubarrays(int arr[], int left, int mid, int len_left, int temp_l
 }
 
 // take two sorted subarrays and combine them into one larger sorted array
-static void merge(int arr[], int left, int mid, int right) {
+static void merge(int arr[], int left,
+        int mid, int right)
+{
 	// calculate the size of the left and right subarrays
 	int len_left = mid - left + 1;
 	int len_right = right - mid;
@@ -19,7 +25,10 @@ static void merge(int arr[], int left, int mid, int right) {
 	int temp_right[len_right];
 	
 	// copy data from the original arrays into the left and right temporary arrays
-    copySubarrays(arr, left, mid, len_left, temp_left, len_right, temp_right);
+    copySubarrays(arr,
+        left, mid,
+        len_left, temp_left,
+        len_right, temp_right);
 	
     // pointers
 	int i = 0;
@@ -39,7 +48,8 @@ static void merge(int arr[], int left, int mid, int right) {
 		arr[k++] = temp_right[j++];
 }
 
-static void recurse(int arr[], int left, int right) {
+static void recurse(int arr[], int left, int right)
+{
     if (left >= right)
         return;
 
@@ -54,6 +64,7 @@ static void recurse(int arr[], int left, int right) {
     merge(arr, left, mid, right);
 }
 
-void mergeSort(int arr[], int length) {
+void mergeSort(int arr[], int length)
+{
 	recurse(arr, 0, length - 1);
 }

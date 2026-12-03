@@ -1,22 +1,26 @@
 #include "sort.h"
 
-static void findI(int* i, int arr[], int high, int p) {
+static void findI(int* i, int arr[], int high, int p)
+{
     while (arr[*i] <= p && (*i) <= high - 1)
         (*i)++;
 }
 
-static void findJ(int* j, int arr[], int low, int p) {
+static void findJ(int* j, int arr[], int low, int p)
+{
     while (arr[*j] > p && (*j) >= low + 1)
         (*j)--;
 }
 
-static int partition(int arr[], int low, int high) {
+static int partition(int arr[], int low, int high)
+{
     // initialize the pivot to the first element
     int p = arr[low];
     int i = low;
     int j = high;
 
-    while (i < j) {
+    while (i < j)
+    {
         // find the leftmost element greater than the pivot
         findI(&i, arr, high, p);
 
@@ -34,7 +38,8 @@ static int partition(int arr[], int low, int high) {
     return j;
 }
 
-static void recurse(int arr[], int low, int high) {
+static void recurse(int arr[], int low, int high)
+{
     if (low >= high)
         return;
 
@@ -43,6 +48,7 @@ static void recurse(int arr[], int low, int high) {
     recurse(arr, p + 1, high);
 }
 
-void quickSort(int arr[], int n) {
+void quickSort(int arr[], int n)
+{
     recurse(arr, 0, n - 1);
 }
