@@ -9,9 +9,9 @@ COMPILE:
 
 USAGE:
     1) compile
-    2) add <libsort.a> to CWD
+    2) add "libsort.a" to CWD
     3) #include "sort.h"
-    4) add <-L. -lsort> in gcc
+    4) add "-L. -lsort" to gcc args
 
 METHODS:
     void selectionSort(int arr[], int n);
@@ -23,6 +23,5 @@ METHODS:
 TESTING:
     a tester file is provided for your
     convenience:
-        make
-        gcc tester.c -L. -lsort -o tester
+        make tester
         ./tester

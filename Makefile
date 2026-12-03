@@ -1,19 +1,34 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -I.
+CFLAGS = -Wall -Wextra -O2 -Iinclude -MMD -MP
+AR = ar
+ARFLAGS = rcs
 
-OBJ = sort_bubble.o sort_insertion.o sort_internal.o sort_merge.o sort_quick.o sort_selection.o
+SRC = src
+DIST = dist
+TARGET = $(DIST)/libsort.a
+TESTER = tester
 
-LIB = libsort.a
-
-all: $(LIB)
-
-$(LIB): $(OBJ)
-	ar rcs $(LIB) $(OBJ)
-
-%.o: %.c
-	$(CC) $(CFLAGS) -c $< -o $@
-
-clean:
-	rm -f $(OBJ) $(LIB)
+SRCS = $(filter-out $(SRC)/tester.c, $(wildcard $(SRC)/*.c))
+OBJS = $(patsubst $(SRC)/%.c, $(DIST)/%.o, $(SRCS))
+DEPS = $(OBJS:.o=.d) $(TESTER).d
 
 .PHONY: all clean
+
+all: $(TARGET)
+
+$(TARGET): $(OBJS)
+	$(AR) $(ARFLAGS) $@ $^
+
+$(DIST)/%.o: $(SRC)/%.c | $(DIST)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(TESTER): $(SRC)/tester.c $(TARGET)
+	$(CC) $(CFLAGS) $< -L$(DIST) -lsort -o $@
+
+$(DIST):
+	mkdir -p $@
+
+-include $(DEPS)
+
+clean:
+	rm -rf $(DIST) $(TESTER) $(TESTER).d
