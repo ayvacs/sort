@@ -1,0 +1,5 @@
+dist/
+*.a
+*.d
+*.o
+tester
